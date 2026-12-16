@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ŞHPY Öğretim | Kitap Kütüphanesi</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1220;
+ color:#eef4ff;
+}
+header{
+ padding:35px 20px;
+ text-align:center;
+ background:linear-gradient(135deg,#102c46,#155e75);
+ border-bottom:1px solid #287b91;
+}
+header h1{margin:0;font-size:30px}
+header p{color:#b9dce8;margin-bottom:0}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:15px;background:#101c2d;
+}
+nav a{
+ color:#c8eafa;text-decoration:none;
+ padding:10px 14px;border-radius:9px;
+ background:#1b2b40;
+}
+nav a:hover{background:#17647a}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h2{color:#67d8d1}
+.filters{
+ display:flex;gap:12px;flex-wrap:wrap;
+ margin:20px 0;
+}
+input,select{
+ flex:1;min-width:180px;padding:14px;
+ border-radius:10px;border:1px solid #334b65;
+ background:#14243a;color:white;font-size:15px;
+}
+#count{color:#a8c5d8;margin:15px 0}
+.books{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:16px;
+}
+.book{
+ background:#14243a;border:1px solid #29445f;
+ border-radius:15px;padding:20px;
+ transition:.2s;
+}
+.book:hover{transform:translateY(-4px);border-color:#39bfc0}
+.book .grade{color:#65d9d2;font-size:13px;font-weight:bold}
+.book h3{margin:12px 0 7px;font-size:20px}
+.book p{color:#b5c9dc;margin:6px 0 16px}
+.book a{
+ display:block;text-align:center;
+ padding:11px;border-radius:9px;
+ background:#087e89;color:white;
+ text-decoration:none;font-weight:bold;
+}
+.book a:hover{background:#0ba5a5}
+.empty{
+ text-align:center;padding:40px;
+ color:#a9bdcf;display:none;
+}
+footer{
+ text-align:center;padding:25px;
+ color:#8da9c0;background:#101c2d;margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>📚 ŞHPY ÖĞRETİM</h1>
+ <p>ÖĞREN • GELİŞ • BAŞAR</p>
+ <p>Şehit Polis Hakan Yılmaz İmam Hatip Ortaokulu</p>
+</header>
+
+<nav>
+ <a href="index.html">Ana Sayfa</a>
+ <a href="videolar.html.html">Videolar</a>
+ <a href="kitaplar.html.html">Kitaplar</a>
+ <a href="dersler.html.html">Dersler</a>
+ <a href="oyunlar.html.html">Oyunlar</a>
+ <a href="puanlar.html.html">Puanlar</a>
+ <a href="ogretmen.html.html">Öğretmen Paneli</a>
+</nav>
+
+<main>
+ <section class="intro">
+  <h2>📖 Ders Kitabı Kütüphanesi</h2>
+  <p>Sınıfını seç, kitabını bul ve okumaya başla!</p>
+ </section>
+
+ <div class="filters">
+  <select id="grade">
+   <option value="all">📚 Tüm Sınıflar</option>
+   <option value="5">5. Sınıf</option>
+   <option value="6">6. Sınıf</option>
+   <option value="7">7. Sınıf</option>
+   <option value="8">8. Sınıf</option>
+  </select>
+  <input id="search" type="text" placeholder="🔎 Ders veya kitap ara...">
+ </div>
+
+ <div id="count"></div>
+ <div class="books" id="books"></div>
+ <div class="empty" id="empty">Bu aramaya uygun kitap bulunamadı. 🔍</div>
+</main>
+
+<footer>
+ <strong>ŞHPY ÖĞRETİM</strong>
+ <p>ÖĞREN • GELİŞ • BAŞAR</p>
+ <small>Kitap bağlantıları Millî Eğitim Bakanlığı kaynaklarına yönlendirir.</small>
+</footer>
+
+<script>
+const kitaplar = [
+ // 5. SINIF - 1. KİTAPLAR
+ {g:5,d:"Arapça",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/506/arapca-5sinif-ders-kitabi"},
+ {g:5,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/18/din-kulturu-ve-ahlak-bilgisi-5sinif-ders-kitabi"},
+ {g:5,d:"Fen Bilimleri",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/19/fen-bilimleri-5sinif-ders-kitabi-1kitap"},
+ {g:5,d:"İngilizce",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/139/ingilizce-dersi-5sinif-ders-kitabi"},
+ {g:5,d:"İngilizce",t:"Çalışma Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/140/ingilizce-dersi-5sinif-calisma-kitabi"},
+ {g:5,d:"İngilizce",t:"Öğretmen Kılavuz Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/217/ingilizce-dersi-5sinif-ogretmen-kilavuz-kitabi"},
+ {g:5,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/521/kuran-i-kerim-5sinif-ders-kitabi"},
+ {g:5,d:"Müzik",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/138/muzik-5sinif-ders-kitabi"},
+ {g:5,d:"Siyer",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/535/peygamberimizin-hayati-5sinif-ders-kitabi"},
+ {g:5,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/46/sosyal-bilgiler-5sinif-ders-kitabi-1kitap"},
+
+ // 5. SINIF - 2. KİTAPLAR
+ {g:5,d:"Fen Bilimleri",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/20/fen-bilimleri-5sinif-ders-kitabi-2kitap"},
+ {g:5,d:"Matematik",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap"},
+ {g:5,d:"Matematik",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-2kitap"},
+ {g:5,d:"Türkçe",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/33/turkce-5sinif-ders-kitabi-1kitap"},
+ {g:5,d:"Türkçe",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/33/turkce-5sinif-ders-kitabi-2kitap"},
+ {g:5,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/47/sosyal-bilgiler-5sinif-ders-kitabi-2kitap"},
+
+ // 6. SINIF
+ {g:6,d:"Arapça",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/507/arapca-6sinif-ders-kitabi"},
+ {g:6,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/515/din-kulturu-ve-ahlak-bilgisi-6sinif-ders-kitabi"},
+ {g:6,d:"Fen Bilimleri",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/48/fen-bilimleri-6sinif-ders-kitabi-1kitap"},
+ {g:6,d:"Fen Bilimleri",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/48/fen-bilimleri-6sinif-ders-kitabi-2kitap"},
+ {g:6,d:"İngilizce",t:"Çalışma Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/297/ingilizce-dersi-6sinif-calisma-kitabi"},
+ {g:6,d:"İngilizce",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi"},
+ {g:6,d:"İngilizce",t:"Öğretmen Kılavuz Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/299/ingilizce-dersi-6sinif-ogretmen-kilavuz-kitabi"},
+ {g:6,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/522/kuran-i-kerim-6sinif-ders-kitabi"},
+ {g:6,d:"Müzik",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/284/muzik-6sinif-ders-kitabi"},
+ {g:6,d:"Matematik",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-1kitap"},
+ {g:6,d:"Matematik",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-2kitap"},
+ {g:6,d:"Türkçe",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/60/turkce-6sinif-ders-kitabi-1kitap"},
+ {g:6,d:"Türkçe",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/60/turkce-6sinif-ders-kitabi-2kitap"},
+ {g:6,d:"Siyer",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/536/peygamberimizin-hayati-6sinif-ders-kitabi"},
+ {g:6,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/56/sosyal-bilgileri-6sinif-ders-kitabi-1kitap"},
+ {g:6,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/56/sosyal-bilgileri-6sinif-ders-kitabi-2kitap"},
+
+ // 7. SINIF
+ {g:7,d:"Arapça",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/508/arapca-7sinif-ders-kitabi"},
+ {g:7,d:"Fen Bilimleri",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/272/fen-bilimleri-7sinif-ders-kitabi-1kitap"},
+ {g:7,d:"Fen Bilimleri",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/272/fen-bilimleri-7sinif-ders-kitabi-2kitap"},
+ {g:7,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/523/kuran-i-kerim-7sinif-ders-kitabi"},
+ {g:7,d:"Matematik",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"},
+ {g:7,d:"Matematik",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-2kitap"},
+ {g:7,d:"Türkçe",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/287/turkce-7sinif-ders-kitabi-1kitap"},
+ {g:7,d:"Türkçe",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/287/turkce-7sinif-ders-kitabi-2kitap"},
+ {g:7,d:"Siyer",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/537/peygamberimizin-hayati-7sinif-ders-kitabi"},
+ {g:7,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/289/sosyal-bilgileri-7sinif-ders-kitabi-1kitap"},
+ {g:7,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:"2. Kitap",u:"https://tymm.meb.gov.tr/kitap/289/sosyal-bilgileri-7sinif-ders-kitabi-2kitap"},
+
+ // 8. SINIF
+ {g:8,d:"Arapça",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/509/arapca-8sinif-ders-kitabi"},
+ {g:8,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/517/din-kulturu-ve-ahlak-bilgisi-8sinif-ders-kitabi"},
+ {g:8,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/524/kuran-i-kerim-8sinif-ders-kitabi"},
+ {g:8,d:"Siyer",t:"Ders Kitabı",n:"1. Kitap",u:"https://tymm.meb.gov.tr/kitap/538/peygamberimizin-hayati-8sinif-ders-kitabi"}
+];
+
+const books = document.getElementById("books");
+const grade = document.getElementById("grade");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+
+function render(){
+ const selected = grade.value;
+ const q = search.value.toLocaleLowerCase("tr").trim();
+
+ const filtered = kitaplar.filter(k=>{
+  const gradeOK = selected==="all" || String(k.g)===selected;
+  const text = `${k.g} ${k.d} ${k.t} ${k.n}`.toLocaleLowerCase("tr");
+  return gradeOK && text.includes(q);
+ });
+
+ books.innerHTML = filtered.map(k=>`
+  <article class="book">
+   <div class="grade">${k.g}. SINIF</div>
+   <h3>${k.d}</h3>
+   <p>${k.t} • ${k.n}</p>
+   <a href="${k.u}" target="_blank" rel="noopener noreferrer">
+    📖 Kitabı Aç
+   </a>
+  </article>
+ `).join("");
+
+ count.textContent = `📚 ${filtered.length} kitap gösteriliyor / Toplam ${kitaplar.length} kitap`;
+ empty.style.display = filtered.length ? "none" : "block";
+}
+
+grade.addEventListener("change",render);
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

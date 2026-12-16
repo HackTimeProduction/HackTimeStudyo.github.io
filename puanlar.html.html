@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ŞHPY Öğretim | Puanlar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#edf5ff;font-family:Arial}
+header{background:#10283b;padding:24px 5%;border-bottom:2px solid #27c99a}
+h1{color:#55e6b5;margin:0}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+nav a{background:#1c3b50;color:white;padding:10px 13px;border-radius:8px;text-decoration:none}
+main{max-width:1000px;margin:30px auto;padding:15px}
+h2{color:#55e6b5}
+.panel{background:#12283a;border:1px solid #28516a;border-radius:14px;padding:20px;margin:20px 0}
+input{width:100%;padding:12px;margin:7px 0;background:#081b2a;color:white;border:1px solid #386079;border-radius:8px}
+button{padding:12px 18px;background:#168263;color:white;border:0;border-radius:8px;cursor:pointer;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #315064}
+th{color:#65e8c0}
+.rank{font-size:20px}
+.small{color:#a9c0d0;font-size:13px}
+footer{text-align:center;padding:25px;color:#8da8ba}
+</style>
+</head>
+<body>
+<header>
+<h1>ŞHPY ÖĞRETİM</h1>
+<p>🏆 PUAN VE BAŞARI MERKEZİ</p>
+<nav>
+<a href="index.html">Ana Sayfa</a>
+<a href="dersler.html.html">Dersler</a>
+<a href="kitaplar.html.html">Kitaplar</a>
+<a href="videolar.html.html">Videolar</a>
+<a href="oyunlar.html.html">Oyun Merkezi</a>
+<a href="puanlar.html.html">Puanlar</a>
+<a href="ogretmen.html.html">Öğretmen</a>
+</nav>
+</header>
+<main>
+<h2>🏆 ÖĞRENCİ SIRALAMASI</h2>
+<div class="panel">
+<h3>⭐ Puan Tablosuna Öğrenci Ekle</h3>
+<input id="student" placeholder="Öğrenci adı">
+<input id="score" type="number" min="0" placeholder="Puan">
+<button onclick="addStudent()">➕ Öğrenci Ekle</button>
+<p class="small">Bu tablo şimdilik bu tarayıcıda saklanır.</p>
+</div>
+<div class="panel">
+<h3>🥇 Genel Sıralama</h3>
+<table>
+<thead><tr><th>Sıra</th><th>Öğrenci</th><th>Puan</th></tr></thead>
+<tbody id="ranking"></tbody>
+</table>
+<p id="empty" class="small">Henüz öğrenci eklenmedi.</p>
+</div>
+</main>
+<footer>ŞHPY ÖĞRETİM © 2026 — ÖĞREN • GELİŞ • BAŞAR</footer>
+<script>
+let students=[];
+try{students=JSON.parse(localStorage.getItem("shpy_scores")||"[]");}catch(e){students=[];}
+
+function render(){
+const sorted=[...students].sort((a,b)=>b.score-a.score);
+const body=document.getElementById("ranking");
+body.innerHTML="";
+sorted.forEach((s,i)=>{
+const tr=document.createElement("tr");
+const medals=["🥇","🥈","🥉"];
+const rank=medals[i]||((i+1)+".");
+const td1=document.createElement("td");
+const td2=document.createElement("td");
+const td3=document.createElement("td");
+td1.className="rank";
+td1.textContent=rank;
+td2.textContent=s.name;
+td3.textContent=s.score+" ⭐";
+tr.append(td1,td2,td3);
+body.appendChild(tr);
+});
+document.getElementById("empty").style.display=sorted.length?"none":"block";
+}
+
+function addStudent(){
+const name=document.getElementById("student").value.trim();
+const score=Number(document.getElementById("score").value);
+if(!name||document.getElementById("score").value===""||!Number.isFinite(score)||score<0){
+alert("Öğrenci adı ve geçerli bir puan gir!");
+return;
+}
+const existing=students.find(s=>s.name.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr"));
+if(existing){existing.score=score;}
+else{students.push({name,score});}
+try{
+localStorage.setItem("shpy_scores",JSON.stringify(students));
+}catch(e){
+alert("Tarayıcı veriyi kaydedemedi.");
+return;
+}
+document.getElementById("student").value="";
+document.getElementById("score").value="";
+render();
+}
+render();
+</script>
+</body>
+</html>

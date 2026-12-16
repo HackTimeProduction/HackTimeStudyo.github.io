@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ŞHPY Öğretim | Öğretmen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#edf5ff;font-family:Arial}
+header{background:#10283b;padding:24px 5%;border-bottom:2px solid #27c99a}
+h1{margin:0;color:#55e6b5}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+nav a{background:#1c3b50;color:white;padding:10px 13px;border-radius:8px;text-decoration:none}
+main{max-width:1000px;margin:30px auto;padding:15px}
+h2{color:#55e6b5}
+.panel{background:#12283a;border:1px solid #28516a;border-radius:14px;padding:20px;margin:18px 0}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#081b2a;color:white;border:1px solid #386079;border-radius:8px;font:inherit}
+textarea{min-height:90px}
+button{padding:11px 16px;background:#168263;color:white;border:0;border-radius:8px;cursor:pointer}
+.item{background:#1b3b4b;padding:14px;border-radius:9px;margin:10px 0}
+.item h3{color:#65e8c0;margin-top:0}
+.delete{background:#9b4141;float:right}
+.small{color:#a9c0d0;font-size:13px}
+footer{text-align:center;padding:25px;color:#8da8ba}
+</style>
+</head>
+<body>
+<header>
+<h1>ŞHPY ÖĞRETİM</h1>
+<p>👨‍🏫 ÖĞRETMEN VE DUYURU MERKEZİ</p>
+<nav>
+<a href="index.html">Ana Sayfa</a>
+<a href="dersler.html.html">Dersler</a>
+<a href="kitaplar.html.html">Kitaplar</a>
+<a href="videolar.html.html">Videolar</a>
+<a href="oyunlar.html.html">Oyun Merkezi</a>
+<a href="puanlar.html.html">Puanlar</a>
+<a href="ogretmen.html.html">Öğretmen</a>
+</nav>
+</header>
+<main>
+<h2>📢 DUYURU PANOSU</h2>
+<div class="panel">
+<h3>Yeni Duyuru Oluştur</h3>
+<input id="title" placeholder="Duyuru başlığı">
+<textarea id="message" placeholder="Duyuru içeriği..."></textarea>
+<button onclick="addNotice()">➕ Duyuru Yayınla</button>
+<p class="small">Bu örnek panelde duyurular yalnızca bu tarayıcıda saklanır.</p>
+</div>
+<div class="panel">
+<h3>📌 Yayınlanan Duyurular</h3>
+<div id="notices"></div>
+</div>
+<div class="panel">
+<h3>📚 Öğretmen Araçları</h3>
+<div class="item">📝 Ödevler — Yakında eklenecek</div>
+<div class="item">📅 Etkinlik Takvimi — Yakında eklenecek</div>
+<div class="item">📊 Sınıf Raporları — Yakında eklenecek</div>
+</div>
+</main>
+<footer>ŞHPY ÖĞRETİM © 2026 — ÖĞREN • GELİŞ • BAŞAR</footer>
+<script>
+let notices=[];
+try{notices=JSON.parse(localStorage.getItem("shpy_notices")||"[]")}catch(e){notices=[]}
+function render(){
+const area=document.getElementById("notices");
+area.innerHTML="";
+if(!notices.length){area.textContent="Henüz duyuru yok.";return;}
+notices.forEach((n,i)=>{
+const box=document.createElement("div");
+box.className="item";
+const title=document.createElement("h3");
+title.textContent=n.title;
+const msg=document.createElement("p");
+msg.textContent=n.message;
+const date=document.createElement("p");
+date.className="small";
+date.textContent=n.date;
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="Sil";
+del.onclick=()=>{notices.splice(i,1);save();};
+box.append(del,title,msg,date);
+area.appendChild(box);
+});
+}
+function save(){
+try{localStorage.setItem("shpy_notices",JSON.stringify(notices));}
+catch(e){alert("Tarayıcı veriyi kaydedemedi.");}
+render();
+}
+function addNotice(){
+const title=document.getElementById("title").value.trim();
+const message=document.getElementById("message").value.trim();
+if(!title||!message){alert("Başlık ve duyuru içeriğini doldur!");return;}
+notices.unshift({title,message,date:new Date().toLocaleString("tr-TR")});
+save();
+document.getElementById("title").value="";
+document.getElementById("message").value="";
+}
+render();
+</script>
+</body>
+</html>
