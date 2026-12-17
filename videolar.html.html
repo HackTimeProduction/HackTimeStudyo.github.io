@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videolar | ŞHPY Öğretim</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef8f2;color:#183326}
+header{background:#10251a;color:white;text-align:center;padding:28px}
+header h1{color:#75ff9e;margin:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;background:#183b29;padding:15px}
+nav a{color:#75ff9e;text-decoration:none;padding:10px;border:1px solid #65d98b;border-radius:8px}
+main{max-width:1050px;margin:30px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px #0001}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #b5d6c2;border-radius:8px;font-size:16px}
+button{background:#176b3c;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:16px}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin-top:15px;padding:12px;border-radius:8px;background:#eaf5ee}
+#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+footer{text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 ŞHPY ÖĞRETİM</h1>
+<p>VİDEO MERKEZİ • ÖĞREN • GELİŞ • BAŞAR</p>
+</header>
+
+<nav>
+<a href="index.html">Ana Sayfa</a>
+<a href="videolar.html.html">Videolar</a>
+<a href="kitaplar.html.html">Kitaplar</a>
+<a href="dersler.html.html">Dersler</a>
+<a href="oyunlar.html.html">Oyunlar</a>
+<a href="puanlar.html.html">Puanlar</a>
+<a href="ogretmen.html.html">Öğretmen Paneli</a>
+</nav>
+
+<main>
+<div class="panel">
+<h2>📚 Ders Videosu Bul</h2>
+
+<label>Sınıfını seç:</label>
+<select id="grade">
+<option value="6">6. Sınıf</option>
+<option value="5">5. Sınıf</option>
+<option value="7">7. Sınıf</option>
+<option value="8">8. Sınıf</option>
+</select>
+
+<label>Dersini seç:</label>
+<select id="subject">
+<option>Matematik</option>
+<option>Türkçe</option>
+<option>Fen Bilimleri</option>
+<option>Sosyal Bilgiler</option>
+<option>İngilizce</option>
+<option>Din Kültürü</option>
+</select>
+
+<label>Konu adı:</label>
+<input id="topic" placeholder="Örnek: Çarpanlar ve Katlar">
+
+<button id="searchButton" onclick="searchVideo()">🔎 Video Ara</button>
+
+<div id="status">Aramak istediğin konuyu yaz!</div>
+</div>
+
+<div class="panel">
+<h2>▶️ ŞHPY Video Oynatıcı</h2>
+<div id="videoTitle"></div>
+<div id="player"></div>
+</div>
+</main>
+
+<footer>ŞHPY ÖĞRETİM © 2026</footer>
+
+<script>
+async function searchVideo() {
+  const grade = document.getElementById("grade").value;
+  const subject = document.getElementById("subject").value;
+  const topic = document.getElementById("topic").value.trim();
+  const status = document.getElementById("status");
+  const button = document.getElementById("searchButton");
+  const player = document.getElementById("player");
+
+  if (!topic) {
+    alert("Lütfen konu adı yaz!");
+    return;
+  }
+
+  const query = `${grade}. sınıf ${subject} ${topic} konu anlatımı Türkçe`;
+
+  button.disabled = true;
+  status.textContent = "🔎 İlk uygun video aranıyor...";
+  player.innerHTML = "";
+  document.getElementById("videoTitle").textContent = "";
+
+  try {
+    const response = await fetch(
+      "/api/search?q=" + encodeURIComponent(query)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Video bulunamadı.");
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(data.id || "")) {
+      throw new Error("Geçersiz video bağlantısı.");
+    }
+
+    document.getElementById("videoTitle").innerHTML =
+      "<h3>" + escapeHTML(data.title || "Ders Videosu") + "</h3>";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + data.id;
+    iframe.title = "ŞHPY Ders Videosu";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    player.appendChild(iframe);
+
+    status.textContent = "✅ Video bulundu! Oynatıcıya yüklendi.";
+
+  } catch (error) {
+    status.textContent = "⚠️ " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+</script>
+
+</body>
+</html>
