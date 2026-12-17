@@ -3,50 +3,323 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ŞHPY Öğretim | Dersler</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081321;color:#edf5ff;font-family:Arial}
-header{padding:25px 5%;background:#10283b;border-bottom:2px solid #27c99a}
-h1{color:#55e6b5;margin:0}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-nav a{background:#1c3b50;color:white;padding:11px 14px;border-radius:8px;text-decoration:none}
-main{max-width:1050px;margin:35px auto;padding:15px}
-h2{color:#55e6b5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-.card{background:#12283a;border:1px solid #28516a;padding:25px;border-radius:15px;text-align:center}
-.card h3{font-size:25px;color:#65e8c0}
-.card p{color:#b5c8d8}
-.card a{display:block;background:#176b59;color:white;padding:13px;border-radius:9px;text-decoration:none;margin-top:15px}
-.card a:hover{background:#219879}
-footer{text-align:center;padding:30px;color:#8da8ba}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#eef4ff}
+header{padding:30px 18px;text-align:center;background:linear-gradient(135deg,#102c46,#155e75)}
+header h1{margin:0;font-size:30px}
+header p{color:#b9dce8}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:14px;background:#101c2d}
+nav a{color:#c8eafa;text-decoration:none;padding:10px 13px;border-radius:9px;background:#1b2b40}
+nav a:hover{background:#17647a}
+main{max-width:1150px;margin:auto;padding:22px 16px}
+h2{color:#67d8d1}
+.panel{background:#14243a;border:1px solid #29445f;border-radius:15px;padding:20px;margin:18px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select{flex:1;min-width:160px;padding:13px;border-radius:10px;border:1px solid #334b65;background:#0e1b2d;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px}
+.card{background:#14243a;border:1px solid #29445f;border-radius:15px;padding:18px}
+.card:hover{border-color:#39bfc0;transform:translateY(-2px)}
+.card .grade{color:#65d9d2;font-size:13px;font-weight:bold}
+.card h3{margin:10px 0}
+.card p{color:#b5c9dc;line-height:1.5}
+button,.btn{display:inline-block;text-align:center;padding:11px 13px;border:0;border-radius:9px;background:#087e89;color:white;text-decoration:none;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button:hover,.btn:hover{background:#0ba5a5}
+.secondary{background:#31516a}
+#count{color:#a8c5d8;margin:15px 0}
+.empty{text-align:center;padding:30px;color:#a9bdcf;display:none}
+#reader iframe{width:100%;height:650px;border:0;border-radius:10px;background:white}
+.question{background:#1b3048;border-radius:12px;padding:15px;margin:12px 0}
+.answer{display:block;width:100%;text-align:left;background:#28445e;color:white}
+.answer.good{background:#167b50}
+.answer.bad{background:#913e48}
+#feedback{min-height:25px;color:#67d8d1;font-weight:bold}
+footer{text-align:center;padding:25px;color:#8da9c0;background:#101c2d;margin-top:35px}
+.small{font-size:13px;color:#a9bdcf;line-height:1.6}
 </style>
 </head>
 <body>
+
 <header>
-<h1>ŞHPY ÖĞRETİM</h1>
+<h1>📚 ŞHPY ÖĞRETİM</h1>
 <p>ÖĞREN • GELİŞ • BAŞAR</p>
+<p>Şehit Polis Hakan Yılmaz İmam Hatip Ortaokulu</p>
+</header>
+
 <nav>
 <a href="index.html">Ana Sayfa</a>
-<a href="dersler.html.html">Dersler</a>
-<a href="kitaplar.html.html">Kitaplar</a>
-<a href="videolar.html.html">Videolar</a>
-<a href="oyunlar.html.html">Oyun Merkezi</a>
-<a href="puanlar.html.html">Puanlar</a>
-<a href="ogretmen.html.html">Öğretmen</a>
+<a href="videolar.html">Videolar</a>
+<a href="dersler.html">Dersler</a>
+<a href="oyunlar.html">Oyunlar</a>
+<a href="puanlar.html">Puanlar</a>
+<a href="ogretmen.html">Öğretmen Paneli</a>
 </nav>
-</header>
+
 <main>
-<h2>📚 SINIFINI SEÇ</h2>
-<p>ŞHPY Öğretim ders merkezine hoş geldin! Hangi sınıfta olduğunu seçerek derslerine ulaşabilirsin.</p>
-<div class="grid">
-<div class="card"><h3>5. Sınıf</h3><p>5. sınıf dersleri ve konuları</p><a href="5-sinif.html">Derslere Git →</a></div>
-<div class="card"><h3>6. Sınıf</h3><p>6. sınıf dersleri ve konuları</p><a href="6-sinif.html">Derslere Git →</a></div>
-<div class="card"><h3>7. Sınıf</h3><p>7. sınıf dersleri ve konuları</p><a href="7-sinif.html">Derslere Git →</a></div>
-<div class="card"><h3>8. Sınıf</h3><p>8. sınıf dersleri ve konuları</p><a href="8-sinif.html">Derslere Git →</a></div>
+
+<section class="panel">
+<h2>🎓 Ders ve Kitap Merkezi</h2>
+<p class="small">Yalnızca ŞHPY Öğretim kütüphanesinde bulunan kitaplar listelenir.</p>
+<div class="filters">
+<select id="grade">
+<option value="all">📚 Tüm sınıflar</option>
+<option value="5">5. Sınıf</option>
+<option value="6">6. Sınıf</option>
+<option value="7">7. Sınıf</option>
+<option value="8">8. Sınıf</option>
+</select>
+<select id="volume">
+<option value="all">📖 Tüm kitaplar</option>
+<option value="1">1. Kitap</option>
+<option value="2">2. Kitap</option>
+</select>
+<input id="search" placeholder="🔎 Ders veya kitap ara...">
 </div>
+<div id="count"></div>
+<div class="grid" id="books"></div>
+<div class="empty" id="empty">Bu aramaya uygun kitap bulunamadı. 🔍</div>
+</section>
+
+<section class="panel" id="reader">
+<h2 id="readerTitle">📖 Kitap görüntüleyici</h2>
+<p class="small" id="readerInfo">Bir kitabı seçerek MEB'in resmî sayfasını açabilirsin.</p>
+<div>
+<a id="officialLink" class="btn" href="https://tymm.meb.gov.tr/" target="_blank" rel="noopener">MEB'de aç ↗</a>
+<button class="secondary" onclick="closeReader()">Kapat</button>
+</div>
+<div id="frameArea"></div>
+</section>
+
+<section class="panel">
+<h2>🎮 Ders Etkinlikleri</h2>
+<p class="small">Derslere göre kısa, etkileşimli örnek etkinlikler. Kitabın kendi QR içerikleri için MEB'in dijital kitap sayfasını kullan.</p>
+<div class="filters">
+<select id="activitySubject">
+<option>Türkçe</option>
+<option>Matematik</option>
+<option>Fen Bilimleri</option>
+<option>Sosyal Bilgiler</option>
+<option>İngilizce</option>
+<option>Din Kültürü ve Ahlak Bilgisi</option>
+<option>Arapça</option>
+<option>Kur'an-ı Kerim</option>
+<option>Siyer</option>
+</select>
+<button onclick="startActivity()">Etkinliği başlat</button>
+</div>
+<div id="game"></div>
+<div id="feedback"></div>
+<p>⭐ Toplam puan: <strong id="points">0</strong></p>
+</section>
+
 </main>
-<footer>ŞHPY ÖĞRETİM © 2026 — ÖĞREN • GELİŞ • BAŞAR</footer>
+
+<footer>
+<strong>ŞHPY ÖĞRETİM</strong>
+<p>ÖĞREN • GELİŞ • BAŞAR</p>
+<small>Kitap bağlantıları Millî Eğitim Bakanlığı kaynaklarına yönlendirir.</small>
+</footer>
+
+<script>
+const kitaplar = [
+{g:5,d:"Arapça",t:"Ders Kitabı",n:1,id:506,u:"https://tymm.meb.gov.tr/kitap/506/arapca-5sinif-ders-kitabi"},
+{g:5,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:1,id:18,u:"https://tymm.meb.gov.tr/kitap/18/din-kulturu-ve-ahlak-bilgisi-5sinif-ders-kitabi"},
+{g:5,d:"Fen Bilimleri",t:"Ders Kitabı",n:1,id:19,u:"https://tymm.meb.gov.tr/kitap/19/fen-bilimleri-5sinif-ders-kitabi-1kitap"},
+{g:5,d:"İngilizce",t:"Ders Kitabı",n:1,id:139,u:"https://tymm.meb.gov.tr/kitap/139/ingilizce-dersi-5sinif-ders-kitabi"},
+{g:5,d:"İngilizce",t:"Çalışma Kitabı",n:1,id:140,u:"https://tymm.meb.gov.tr/kitap/140/ingilizce-dersi-5sinif-calisma-kitabi"},
+{g:5,d:"İngilizce",t:"Öğretmen Kılavuz Kitabı",n:1,id:217,u:"https://tymm.meb.gov.tr/kitap/217/ingilizce-dersi-5sinif-ogretmen-kilavuz-kitabi"},
+{g:5,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:1,id:521,u:"https://tymm.meb.gov.tr/kitap/521/kuran-i-kerim-5sinif-ders-kitabi"},
+{g:5,d:"Müzik",t:"Ders Kitabı",n:1,id:138,u:"https://tymm.meb.gov.tr/kitap/138/muzik-5sinif-ders-kitabi"},
+{g:5,d:"Siyer",t:"Ders Kitabı",n:1,id:535,u:"https://tymm.meb.gov.tr/kitap/535/peygamberimizin-hayati-5sinif-ders-kitabi"},
+{g:5,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:1,id:46,u:"https://tymm.meb.gov.tr/kitap/46/sosyal-bilgiler-5sinif-ders-kitabi-1kitap"},
+{g:5,d:"Fen Bilimleri",t:"Ders Kitabı",n:2,id:20,u:"https://tymm.meb.gov.tr/kitap/20/fen-bilimleri-5sinif-ders-kitabi-2kitap"},
+{g:5,d:"Matematik",t:"Ders Kitabı",n:1,id:25,u:"https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap"},
+{g:5,d:"Matematik",t:"Ders Kitabı",n:2,id:25,u:"https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-2kitap"},
+{g:5,d:"Türkçe",t:"Ders Kitabı",n:1,id:33,u:"https://tymm.meb.gov.tr/kitap/33/turkce-5sinif-ders-kitabi-1kitap"},
+{g:5,d:"Türkçe",t:"Ders Kitabı",n:2,id:33,u:"https://tymm.meb.gov.tr/kitap/33/turkce-5sinif-ders-kitabi-2kitap"},
+{g:5,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:2,id:47,u:"https://tymm.meb.gov.tr/kitap/47/sosyal-bilgiler-5sinif-ders-kitabi-2kitap"},
+
+{g:6,d:"Arapça",t:"Ders Kitabı",n:1,id:507,u:"https://tymm.meb.gov.tr/kitap/507/arapca-6sinif-ders-kitabi"},
+{g:6,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:1,id:515,u:"https://tymm.meb.gov.tr/kitap/515/din-kulturu-ve-ahlak-bilgisi-6sinif-ders-kitabi"},
+{g:6,d:"Fen Bilimleri",t:"Ders Kitabı",n:1,id:48,u:"https://tymm.meb.gov.tr/kitap/48/fen-bilimleri-6sinif-ders-kitabi-1kitap"},
+{g:6,d:"Fen Bilimleri",t:"Ders Kitabı",n:2,id:48,u:"https://tymm.meb.gov.tr/kitap/48/fen-bilimleri-6sinif-ders-kitabi-2kitap"},
+{g:6,d:"İngilizce",t:"Çalışma Kitabı",n:1,id:297,u:"https://tymm.meb.gov.tr/kitap/297/ingilizce-dersi-6sinif-calisma-kitabi"},
+{g:6,d:"İngilizce",t:"Ders Kitabı",n:1,id:298,u:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi"},
+{g:6,d:"İngilizce",t:"Öğretmen Kılavuz Kitabı",n:1,id:299,u:"https://tymm.meb.gov.tr/kitap/299/ingilizce-dersi-6sinif-ogretmen-kilavuz-kitabi"},
+{g:6,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:1,id:522,u:"https://tymm.meb.gov.tr/kitap/522/kuran-i-kerim-6sinif-ders-kitabi"},
+{g:6,d:"Müzik",t:"Ders Kitabı",n:1,id:284,u:"https://tymm.meb.gov.tr/kitap/284/muzik-6sinif-ders-kitabi"},
+{g:6,d:"Matematik",t:"Ders Kitabı",n:1,id:54,u:"https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-1kitap"},
+{g:6,d:"Matematik",t:"Ders Kitabı",n:2,id:54,u:"https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-2kitap"},
+{g:6,d:"Türkçe",t:"Ders Kitabı",n:1,id:60,u:"https://tymm.meb.gov.tr/kitap/60/turkce-6sinif-ders-kitabi-1kitap"},
+{g:6,d:"Türkçe",t:"Ders Kitabı",n:2,id:60,u:"https://tymm.meb.gov.tr/kitap/60/turkce-6sinif-ders-kitabi-2kitap"},
+{g:6,d:"Siyer",t:"Ders Kitabı",n:1,id:536,u:"https://tymm.meb.gov.tr/kitap/536/peygamberimizin-hayati-6sinif-ders-kitabi"},
+{g:6,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:1,id:56,u:"https://tymm.meb.gov.tr/kitap/56/sosyal-bilgileri-6sinif-ders-kitabi-1kitap"},
+{g:6,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:2,id:56,u:"https://tymm.meb.gov.tr/kitap/56/sosyal-bilgileri-6sinif-ders-kitabi-2kitap"},
+
+{g:7,d:"Arapça",t:"Ders Kitabı",n:1,id:508,u:"https://tymm.meb.gov.tr/kitap/508/arapca-7sinif-ders-kitabi"},
+{g:7,d:"Fen Bilimleri",t:"Ders Kitabı",n:1,id:272,u:"https://tymm.meb.gov.tr/kitap/272/fen-bilimleri-7sinif-ders-kitabi-1kitap"},
+{g:7,d:"Fen Bilimleri",t:"Ders Kitabı",n:2,id:272,u:"https://tymm.meb.gov.tr/kitap/272/fen-bilimleri-7sinif-ders-kitabi-2kitap"},
+{g:7,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:1,id:523,u:"https://tymm.meb.gov.tr/kitap/523/kuran-i-kerim-7sinif-ders-kitabi"},
+{g:7,d:"Matematik",t:"Ders Kitabı",n:1,id:280,u:"https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"},
+{g:7,d:"Matematik",t:"Ders Kitabı",n:2,id:280,u:"https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-2kitap"},
+{g:7,d:"Türkçe",t:"Ders Kitabı",n:1,id:287,u:"https://tymm.meb.gov.tr/kitap/287/turkce-7sinif-ders-kitabi-1kitap"},
+{g:7,d:"Türkçe",t:"Ders Kitabı",n:2,id:287,u:"https://tymm.meb.gov.tr/kitap/287/turkce-7sinif-ders-kitabi-2kitap"},
+{g:7,d:"Siyer",t:"Ders Kitabı",n:1,id:537,u:"https://tymm.meb.gov.tr/kitap/537/peygamberimizin-hayati-7sinif-ders-kitabi"},
+{g:7,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:1,id:289,u:"https://tymm.meb.gov.tr/kitap/289/sosyal-bilgileri-7sinif-ders-kitabi-1kitap"},
+{g:7,d:"Sosyal Bilgiler",t:"Ders Kitabı",n:2,id:289,u:"https://tymm.meb.gov.tr/kitap/289/sosyal-bilgileri-7sinif-ders-kitabi-2kitap"},
+
+{g:8,d:"Arapça",t:"Ders Kitabı",n:1,id:509,u:"https://tymm.meb.gov.tr/kitap/509/arapca-8sinif-ders-kitabi"},
+{g:8,d:"Din Kültürü ve Ahlak Bilgisi",t:"Ders Kitabı",n:1,id:517,u:"https://tymm.meb.gov.tr/kitap/517/din-kulturu-ve-ahlak-bilgisi-8sinif-ders-kitabi"},
+{g:8,d:"Kur'an-ı Kerim",t:"Ders Kitabı",n:1,id:524,u:"https://tymm.meb.gov.tr/kitap/524/kuran-i-kerim-8sinif-ders-kitabi"},
+{g:8,d:"Siyer",t:"Ders Kitabı",n:1,id:538,u:"https://tymm.meb.gov.tr/kitap/538/peygamberimizin-hayati-8sinif-ders-kitabi"}
+];
+
+const booksEl=document.getElementById("books");
+const gradeEl=document.getElementById("grade");
+const volumeEl=document.getElementById("volume");
+const searchEl=document.getElementById("search");
+
+function renderBooks(){
+ const g=gradeEl.value,v=volumeEl.value;
+ const q=searchEl.value.toLocaleLowerCase("tr").trim();
+ const filtered=kitaplar.filter(k=>
+  (g==="all"||String(k.g)===g)&&
+  (v==="all"||String(k.n)===v)&&
+  (k.d+" "+k.t+" "+k.n+" "+k.g).toLocaleLowerCase("tr").includes(q)
+ );
+ booksEl.innerHTML=filtered.map((k,i)=>`
+ <article class="card">
+ <div class="grade">${k.g}. SINIF • ${k.n}. KİTAP</div>
+ <h3>${k.d}</h3>
+ <p>${k.t}</p>
+ <button onclick="openBook(${kitaplar.indexOf(k)})">📖 Kitabı aç</button>
+ <a class="btn secondary" href="${k.u}" target="_blank" rel="noopener">MEB sayfası ↗</a>
+ </article>`).join("");
+ document.getElementById("count").textContent=`📚 ${filtered.length} kitap gösteriliyor • Toplam ${kitaplar.length} kayıt`;
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+}
+function openBook(i){
+ const k=kitaplar[i];
+ document.getElementById("readerTitle").textContent=`📖 ${k.g}. Sınıf • ${k.d} • ${k.n}. Kitap`;
+ document.getElementById("readerInfo").textContent="MEB'in resmî kitap sayfası. Etkileşimli kitap veya PDF seçeneği varsa MEB sayfasından açabilirsin.";
+ document.getElementById("officialLink").href=k.u;
+ document.getElementById("frameArea").innerHTML=`<iframe src="${k.u}" title="${k.d} MEB sayfası"></iframe>`;
+ document.getElementById("reader").scrollIntoView({behavior:"smooth"});
+}
+function closeReader(){
+ document.getElementById("frameArea").innerHTML="";
+ document.getElementById("readerInfo").textContent="Bir kitabı seçerek MEB'in resmî sayfasını açabilirsin.";
+}
+
+gradeEl.addEventListener("change",renderBooks);
+volumeEl.addEventListener("change",renderBooks);
+searchEl.addEventListener("input",renderBooks);
+renderBooks();
+
+/* ETKİLEŞİMLİ ÖRNEK ETKİNLİKLER */
+const activities={
+"Türkçe":[
+["Bir paragrafın vermek istediği temel düşünceye ne denir?",["Ana fikir","Başlık","Örnek","Noktalama"],0],
+["'Cevap' kelimesinin eş anlamlısı hangisidir?",["Soru","Yanıt","Sorun","Açıklama"],1],
+["Özel isimler hangi harfle başlar?",["Küçük","Büyük","İtalik","Fark etmez"],1]
+],
+"Matematik":[
+["125 + 275 kaçtır?",["300","350","400","450"],2],
+["8 × 7 kaçtır?",["54","56","64","48"],1],
+["1/2 + 1/2 kaçtır?",["1/4","1/2","1","2"],2]
+],
+"Fen Bilimleri":[
+["Dünya'nın doğal uydusu hangisidir?",["Güneş","Ay","Mars","Venüs"],1],
+["Bitkiler fotosentezde hangi gazı kullanır?",["Oksijen","Karbondioksit","Hidrojen","Azot"],1],
+["Kuvvetin birimi nedir?",["Metre","Newton","Litre","Gram"],1]
+],
+"Sosyal Bilgiler":[
+["Türkiye'nin başkenti neresidir?",["İstanbul","İzmir","Ankara","Antalya"],2],
+["Yön bulmak için hangisi kullanılır?",["Termometre","Pusula","Cetvel","Mikroskop"],1],
+["Türkiye'nin yönetim şekli nedir?",["Krallık","Cumhuriyet","İmparatorluk","Dükalık"],1]
+],
+"İngilizce":[
+["Apple ne demektir?",["Armut","Elma","Kiraz","Üzüm"],1],
+["Good morning ne demektir?",["İyi geceler","Günaydın","Hoşça kal","İyi akşamlar"],1],
+["Blue hangi renktir?",["Kırmızı","Yeşil","Mavi","Sarı"],2]
+],
+"Din Kültürü ve Ahlak Bilgisi":[
+["İslam'ın kutsal kitabı hangisidir?",["Tevrat","Zebur","Kur'an-ı Kerim","İncil"],2],
+["Müslümanların kıblesi neresidir?",["Mescid-i Nebevî","Kâbe","Kudüs","Arafat"],1],
+["Günde kaç vakit namaz vardır?",["Üç","Dört","Beş","Altı"],2]
+],
+"Arapça":[
+["كتاب kelimesinin anlamı nedir?",["Kalem","Kitap","Okul","Kapı"],1],
+["سلام kelimesinin anlamı nedir?",["Selam","Su","Ev","Gün"],0],
+["مدرسة kelimesinin anlamı nedir?",["Öğretmen","Öğrenci","Okul","Defter"],2]
+],
+"Kur'an-ı Kerim":[
+["Kur'an-ı Kerim hangi dilde indirilmiştir?",["Türkçe","Arapça","Farsça","İbranice"],1],
+["Kur'an-ı Kerim'in ilk suresi hangisidir?",["Bakara","İhlas","Fatiha","Nas"],2],
+["Besmele hangi ifadeyle başlar?",["Elhamdülillah","Bismillahirrahmanirrahim","Allahu Ekber","Sübhanallah"],1]
+],
+"Siyer":[
+["Hz. Muhammed hangi şehirde doğmuştur?",["Medine","Mekke","Taif","Kudüs"],1],
+["Hz. Muhammed'in annesinin adı nedir?",["Hatice","Âmine","Fatıma","Hafsa"],1],
+["Hicret hangi şehirden hangi şehre yapılmıştır?",["Medine'den Mekke'ye","Mekke'den Medine'ye","Taif'ten Mekke'ye","Kudüs'ten Medine'ye"],1]
+]
+};
+
+let current=[],index=0,score=0,locked=false;
+let total=Number(localStorage.getItem("shpyScores")||0);
+document.getElementById("points").textContent=total;
+
+function startActivity(){
+ const subject=document.getElementById("activitySubject").value;
+ current=activities[subject]||activities["Türkçe"];
+ index=0;score=0;
+ document.getElementById("feedback").textContent="";
+ showQuestion();
+}
+function showQuestion(){
+ locked=false;
+ const q=current[index];
+ document.getElementById("game").innerHTML=`
+ <div class="question">
+ <p class="small">Soru ${index+1}/${current.length}</p>
+ <h3>${q[0]}</h3>
+ ${q[1].map((a,i)=>`<button class="answer" onclick="answer(${i})">${String.fromCharCode(65+i)}) ${a}</button>`).join("")}
+ </div>`;
+}
+function answer(choice){
+ if(locked)return;
+ locked=true;
+ const q=current[index];
+ const buttons=document.querySelectorAll(".answer");
+ buttons[q[2]].classList.add("good");
+ if(choice===q[2]){
+ score+=10;
+ document.getElementById("feedback").textContent="✅ Doğru cevap! +10 puan";
+ }else{
+ buttons[choice].classList.add("bad");
+ document.getElementById("feedback").textContent="❌ Doğru cevap: "+q[1][q[2]];
+ }
+ const next=document.createElement("button");
+ next.textContent=index===current.length-1?"Etkinliği bitir":"Sonraki soru →";
+ next.onclick=nextQuestion;
+ document.getElementById("game").appendChild(next);
+}
+function nextQuestion(){
+ index++;
+ if(index<current.length){showQuestion();return;}
+ total+=score;
+ localStorage.setItem("shpyScores",total);
+ document.getElementById("points").textContent=total;
+ document.getElementById("game").innerHTML=`
+ <div class="question">
+ <h3>🎉 Etkinlik tamamlandı!</h3>
+ <p>Kazandığın puan: ${score}</p>
+ <button onclick="startActivity()">Tekrar oyna</button>
+ </div>`;
+ document.getElementById("feedback").textContent="Puanın kaydedildi!";
+}
+</script>
 </body>
 </html>
