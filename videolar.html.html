@@ -133,10 +133,7 @@ footer{
 <label>Konu adı:</label>
 <input id="topic" placeholder="Örnek: Çarpanlar ve Katlar">
 
-<button id="searchButton" onclick="searchVideo()">
-🔎 Video Ara
-</button>
-
+<button id="searchButton" type="button">🔎 Video Ara</button>
 <div id="status">Aramak istediğin konuyu yaz!</div>
 </div>
 
@@ -155,99 +152,82 @@ footer{
 </footer>
 
 <script>
+
 async function searchVideo() {
+  const grade = document.getElementById("grade").value;
+  const subject = document.getElementById("subject").value;
+  const topic = document.getElementById("topic").value.trim();
+  const status = document.getElementById("status");
+  const button = document.getElementById("searchButton");
+  const player = document.getElementById("player");
 
- const grade = document.getElementById("grade").value;
- const subject = document.getElementById("subject").value;
- const topic = document.getElementById("topic").value.trim();
- const status = document.getElementById("status");
- const button = document.getElementById("searchButton");
- const player = document.getElementById("player");
+  if (!topic) {
+    alert("Lütfen konu adı yaz!");
+    return;
+  }
 
- if (!topic) {
-   alert("Lütfen konu adı yaz!");
-   return;
- }
+  const query = `${grade}. sınıf ${subject} ${topic} konu anlatımı Türkçe`;
 
- const query =
- `${grade}. sınıf ${subject} ${topic} konu anlatımı Türkçe`;
+  button.disabled = true;
+  status.textContent = "🔎 İlk uygun video aranıyor...";
+  player.innerHTML = "";
+  document.getElementById("videoTitle").textContent = "";
 
- button.disabled = true;
- status.textContent = "🔎 İlk uygun video aranıyor...";
- player.innerHTML = "";
- document.getElementById("videoTitle").textContent = "";
+  try {
+    const response = await fetch(
+      "https://ap-qy6p.onrender.com/api/search?q=" +
+      encodeURIComponent(query)
+    );
 
- try {
+    const contentType = response.headers.get("content-type") || "";
 
-   const response = await fetch(
-     "https://ap-qy6p.onrender.com/api/search?q=" +
-     encodeURIComponent(query)
-   );
+    if (!contentType.includes("application/json")) {
+      throw new Error("API JSON yerine HTML gönderdi.");
+    }
 
-   const contentType =
-     response.headers.get("content-type") || "";
+    const data = await response.json();
 
-   if (!contentType.includes("application/json")) {
-     throw new Error(
-       "Video API JSON yerine farklı bir yanıt gönderdi."
-     );
-   }
+    if (!response.ok) {
+      throw new Error(data.error || "Video bulunamadı.");
+    }
 
-   const data = await response.json();
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(data.id || "")) {
+      throw new Error("Geçersiz video bağlantısı.");
+    }
 
-   if (!response.ok) {
-     throw new Error(data.error || "Video bulunamadı.");
-   }
+    document.getElementById("videoTitle").innerHTML =
+      "<h3>" + escapeHTML(data.title || "Ders Videosu") + "</h3>";
 
-   if (!/^[a-zA-Z0-9_-]{11}$/.test(data.id || "")) {
-     throw new Error("Geçersiz video bağlantısı.");
-   }
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + data.id;
+    iframe.title = "ŞPHY Ders Videosu";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
-   document.getElementById("videoTitle").innerHTML =
-     "<h3>" + escapeHTML(data.title || "Ders Videosu") + "</h3>";
+    player.appendChild(iframe);
+    status.textContent = "✅ Video bulundu!";
 
-   const iframe = document.createElement("iframe");
-
-   iframe.src =
-     "https://www.youtube.com/embed/" + data.id;
-
-   iframe.title = "ŞPHY Ders Videosu";
-
-   iframe.allow =
-     "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-   iframe.allowFullscreen = true;
-
-   iframe.referrerPolicy =
-     "strict-origin-when-cross-origin";
-
-   player.appendChild(iframe);
-
-   status.textContent =
-     "✅ Video bulundu! Oynatıcıya yüklendi.";
-
- } catch (error) {
-
-   status.textContent = "⚠️ " + error.message;
-
- } finally {
-
-   button.disabled = false;
-
- }
+  } catch (error) {
+    status.textContent = "⚠️ " + error.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function escapeHTML(value) {
-
- return String(value).replace(/[&<>"']/g, char => ({
-   "&": "&amp;",
-   "<": "&lt;",
-   ">": "&gt;",
-   '"': "&quot;",
-   "'": "&#39;"
- })[char]);
-
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
+
+document.getElementById("searchButton")
+  .addEventListener("click", searchVideo);
+
 </script>
 
 </body>
