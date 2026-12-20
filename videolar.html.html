@@ -5,23 +5,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videolar | ŞPHY Öğretim</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eef8f2;color:#183326}
-header{background:#10251a;color:white;text-align:center;padding:28px}
-header h1{color:#75ff9e;margin:0}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;background:#183b29;padding:15px}
-nav a{color:#75ff9e;text-decoration:none;padding:10px;border:1px solid #65d98b;border-radius:8px}
-main{max-width:1050px;margin:30px auto;padding:15px}
-.panel{background:white;padding:22px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px #0001}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #b5d6c2;border-radius:8px;font-size:16px}
-button{background:#176b3c;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:16px}
-button:disabled{opacity:.6;cursor:wait}
-#status{margin-top:15px;padding:12px;border-radius:8px;background:#eaf5ee}
-#player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-footer{text-align:center;padding:25px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef8f2;
+ color:#183326;
+}
+header{
+ background:#10251a;
+ color:white;
+ text-align:center;
+ padding:28px;
+}
+header h1{
+ color:#75ff9e;
+ margin:0;
+}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ background:#183b29;
+ padding:15px;
+}
+nav a{
+ color:#75ff9e;
+ text-decoration:none;
+ padding:10px;
+ border:1px solid #65d98b;
+ border-radius:8px;
+}
+main{
+ max-width:1050px;
+ margin:30px auto;
+ padding:15px;
+}
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:15px;
+ margin-bottom:20px;
+ box-shadow:0 4px 15px #0001;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #b5d6c2;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ background:#176b3c;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ cursor:pointer;
+ font-size:16px;
+}
+button:disabled{
+ opacity:.6;
+ cursor:wait;
+}
+#status{
+ margin-top:15px;
+ padding:12px;
+ border-radius:8px;
+ background:#eaf5ee;
+}
+#player iframe{
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:12px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -39,6 +108,7 @@ footer{text-align:center;padding:25px}
 </nav>
 
 <main>
+
 <div class="panel">
 <h2>📚 Ders Videosu Bul</h2>
 
@@ -63,7 +133,9 @@ footer{text-align:center;padding:25px}
 <label>Konu adı:</label>
 <input id="topic" placeholder="Örnek: Çarpanlar ve Katlar">
 
-<button id="searchButton" onclick="searchVideo()">🔎 Video Ara</button>
+<button id="searchButton" onclick="searchVideo()">
+🔎 Video Ara
+</button>
 
 <div id="status">Aramak istediğin konuyu yaz!</div>
 </div>
@@ -73,84 +145,108 @@ footer{text-align:center;padding:25px}
 <div id="videoTitle"></div>
 <div id="player"></div>
 </div>
+
 </main>
 
-<footer>ŞPHY ÖĞRETİM © 2026</footer>
+<footer>
+ŞPHY ÖĞRETİM © 2026
+<br>
+ÖĞREN • GELİŞ • BAŞAR
+</footer>
 
 <script>
 async function searchVideo() {
-  const grade = document.getElementById("grade").value;
-  const subject = document.getElementById("subject").value;
-  const topic = document.getElementById("topic").value.trim();
-  const status = document.getElementById("status");
-  const button = document.getElementById("searchButton");
-  const player = document.getElementById("player");
 
-  if (!topic) {
-    alert("Lütfen konu adı yaz!");
-    return;
-  }
+ const grade = document.getElementById("grade").value;
+ const subject = document.getElementById("subject").value;
+ const topic = document.getElementById("topic").value.trim();
+ const status = document.getElementById("status");
+ const button = document.getElementById("searchButton");
+ const player = document.getElementById("player");
 
-  const query = `${grade}. sınıf ${subject} ${topic} konu anlatımı Türkçe`;
+ if (!topic) {
+   alert("Lütfen konu adı yaz!");
+   return;
+ }
 
-  button.disabled = true;
-  status.textContent = "🔎 İlk uygun video aranıyor...";
-  player.innerHTML = "";
-  document.getElementById("videoTitle").textContent = "";
+ const query =
+ `${grade}. sınıf ${subject} ${topic} konu anlatımı Türkçe`;
 
-  try {const response = await fetch(
-  "https://ap-qy6p.onrender.com/api/search?q=" + encodeURIComponent(query)
-);encodeURIComponent(query)
-    );
+ button.disabled = true;
+ status.textContent = "🔎 İlk uygun video aranıyor...";
+ player.innerHTML = "";
+ document.getElementById("videoTitle").textContent = "";
 
-    const contentType = response.headers.get("content-type") || "";
+ try {
 
-if (!contentType.includes("application/json")) {
-  throw new Error(
-    "Video API bağlantısı bulunamadı. Sunucu JSON yerine HTML döndürdü."
-  );
-}
+   const response = await fetch(
+     "https://ap-qy6p.onrender.com/api/search?q=" +
+     encodeURIComponent(query)
+   );
 
-const data = await response.json();
+   const contentType =
+     response.headers.get("content-type") || "";
 
-    if (!response.ok) {
-      throw new Error(data.error || "Video bulunamadı.");
-    }
+   if (!contentType.includes("application/json")) {
+     throw new Error(
+       "Video API JSON yerine farklı bir yanıt gönderdi."
+     );
+   }
 
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(data.id || "")) {
-      throw new Error("Geçersiz video bağlantısı.");
-    }
+   const data = await response.json();
 
-    document.getElementById("videoTitle").innerHTML =
-      "<h3>" + escapeHTML(data.title || "Ders Videosu") + "</h3>";
+   if (!response.ok) {
+     throw new Error(data.error || "Video bulunamadı.");
+   }
 
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/" + data.id;
-    iframe.title = "ŞPHY Ders Videosu";
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+   if (!/^[a-zA-Z0-9_-]{11}$/.test(data.id || "")) {
+     throw new Error("Geçersiz video bağlantısı.");
+   }
 
-    player.appendChild(iframe);
+   document.getElementById("videoTitle").innerHTML =
+     "<h3>" + escapeHTML(data.title || "Ders Videosu") + "</h3>";
 
-    status.textContent = "✅ Video bulundu! Oynatıcıya yüklendi.";
+   const iframe = document.createElement("iframe");
 
-  } catch (error) {
-    status.textContent = "⚠️ " + error.message;
-  } finally {
-    button.disabled = false;
-  }
+   iframe.src =
+     "https://www.youtube.com/embed/" + data.id;
+
+   iframe.title = "ŞPHY Ders Videosu";
+
+   iframe.allow =
+     "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+   iframe.allowFullscreen = true;
+
+   iframe.referrerPolicy =
+     "strict-origin-when-cross-origin";
+
+   player.appendChild(iframe);
+
+   status.textContent =
+     "✅ Video bulundu! Oynatıcıya yüklendi.";
+
+ } catch (error) {
+
+   status.textContent = "⚠️ " + error.message;
+
+ } finally {
+
+   button.disabled = false;
+
+ }
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+
+ return String(value).replace(/[&<>"']/g, char => ({
+   "&": "&amp;",
+   "<": "&lt;",
+   ">": "&gt;",
+   '"': "&quot;",
+   "'": "&#39;"
+ })[char]);
+
 }
 </script>
 
