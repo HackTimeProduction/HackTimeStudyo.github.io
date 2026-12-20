@@ -103,7 +103,15 @@ async function searchVideo() {
       "/api/search?q=" + encodeURIComponent(query)
     );
 
-    const data = await response.json();
+    const contentType = response.headers.get("content-type") || "";
+
+if (!contentType.includes("application/json")) {
+  throw new Error(
+    "Video API bağlantısı bulunamadı. Sunucu JSON yerine HTML döndürdü."
+  );
+}
+
+const data = await response.json();
 
     if (!response.ok) {
       throw new Error(data.error || "Video bulunamadı.");
@@ -118,7 +126,7 @@ async function searchVideo() {
 
     const iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube.com/embed/" + data.id;
-    iframe.title = "ŞHPY Ders Videosu";
+    iframe.title = "ŞPHY Ders Videosu";
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
